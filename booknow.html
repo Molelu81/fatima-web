@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Now - Bona Bobirwa Travel and Tours</title>
+  <link rel="stylesheet" href="booknow.css" />
+</head>
+<body>
+
+  <!-- Header (unchanged) -->
+  <header>
+    <div class="logo">
+      <div class="main-title">Bona Bobirwa</div>
+      <div class="sub-title">Travel and Tours Center</div>
+    </div>
+
+    <nav>
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT US</a>
+      <a href="tours.html">TOURS</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="booknow.html">BOOK NOW</a>
+    </nav>
+
+    <div class="search-container">
+      <input type="text" class="search-box" placeholder="Search..." />
+    </div>
+  </header>
+
+  <!-- Booking Content -->
+  <main class="book-section">
+    <div class="book-container">
+      <h1>Book Your Adventure</h1>
+      <p>Fill in your details below to start your unforgettable journey through Botswana.</p>
+
+      <form id="booking-form">
+        <div class="form-group">
+          <input type="text" placeholder="Full Name" required />
+        </div>
+
+        <div class="form-group">
+          <input type="email" placeholder="Email" required />
+        </div>
+
+        <div class="form-group">
+          <input type="tel" placeholder="Phone Number" required />
+        </div>
+
+        <div class="form-group">
+          <select required>
+            <option value="" disabled selected>Choose Tour Package</option>
+            <option>Safari Adventure</option>
+            <option>Luxury Tour</option>
+            <option>Wildlife Experience</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <input type="date" required />
+        </div>
+
+        <div class="form-group">
+          <select required>
+            <option value="" disabled selected>Number of Guests</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4+</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <select required>
+            <option value="" disabled selected>Payment Method</option>
+            <option>Credit Card</option>
+            <option>PayPal</option>
+            <option>Bank Transfer</option>
+          </select>
+        </div>
+
+        <button type="submit" class="submit-btn">Confirm Booking</button>
+      </form>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+
+  /* Reset styles */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Body styling with background overlay for readability */
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    padding-top: 150px; /* space for header */
+  }
+
+  /* Header styles */
+  /* Header styles */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* space out logo, nav, and search bar */
+  padding: 15px 20px;
+  z-index: 999;
+  flex-wrap: wrap;
+}
+
+/* Logo on the left */
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: white;
+  }
+
+  .main-title {
+    font-family: 'Georgia', serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+
+  }
+
+  .sub-title {
+    font-size: 14px
+    color: white;
+  }
+/* Navigation in the center */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  flex: 1; /* makes nav take available space */
+}
+
+/* Search bar on the far right */
+.search-container {
+  margin-left: auto; /* pushes it to the far right */
+}
+
+.search-box {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  outline: none;
+}
+
+
+/* Navigation */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #ddd;
+  font-weight: bold;
+  font-size: 1em;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #ff4c00;
+}
+
+  /* Search box */
+.search-container {
+  margin-top: 10px;
+}
+
+.search-box {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  outline: none;
+}
+
+    /* Gallery grid styles */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .gallery-item {
+      background-color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .caption {
+      padding: 10px;
+      text-align: center;
+      font-size: 14px;
+      background-color: #f9f9f9;
+    }
+
+    /* Lightbox Styles */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 1000;
+    }
+
+    .lightbox-img {
+      max-width: 90%;
+      max-height: 80%;
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+
+    .lightbox-caption {
+      color: #fff;
+      font-size: 18px;
+      text-align: center;
+      max-width: 80%;
+      margin-bottom: 20px;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #fff;
+      font-size: 35px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .controls {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      padding: 0 30px;
+      font-size: 50px;
+      color: #fff;
+      user-select: none;
+      z-index: 1001;
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .prev:hover, .next:hover {
+      color: #aaa;
+    }
+  /* Caption overlay */
+  .caption {
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  /* Responsive adjustments */
+  @media(max-width: 600px){
+    header {
+      flex-direction: column;
+      align-items: center;
+    }
+  }

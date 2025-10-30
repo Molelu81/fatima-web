@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bona Bobirwa travel and tours</title>
+<link rel="stylesheet" type="text/css" href="index.css">
+</head>
+<body>
+
+<header>
+   <div class="logo">
+    <div class="main-title">Bona Bobirwa</div>
+    <div class="sub-title">Travel and Tours Center</div>
+  </div>
+
+  <!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body.fade-out {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT US</a>
+    <a href="tours.html">TOURS</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="booknow.html">BOOK NOW</a>
+  </nav>
+
+  <script>
+    document.querySelectorAll("nav a").forEach(link => {
+      link.addEventListener("click", function(e) {
+        e.preventDefault(); // Stop immediate navigation
+        const href = this.href;
+        document.body.classList.add("fade-out");
+        setTimeout(() => {
+          window.location.href = href;
+        }, 500); // Match the CSS transition time
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+  <div class="search-container">
+    <input type="text" class="search-box" placeholder="Search..." />
+  </div>
+</header>
+
+<!-- Centered large title -->
+<div class="center-title">
+  Explore  Culture in Botswana
+</div>
+
+<!-- Bottom call to action -->
+<div class="bottom-section">
+  <button class="cta-button" onclick="window.location.href='tours.html'">Start Your Adventure</button>
+  <div class="cta-title">Start Your Botswana Journey</div>
+</div>
+
+
+</body>
+</html>

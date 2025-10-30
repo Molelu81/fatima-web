@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gallery - Bona Bobirwa</title>
+<link rel="stylesheet" type="text/css" href="gallery.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="main-title">Bona Bobirwa</div>
+    <div class="sub-title">Travel and Tours Center</div>
+  </div>
+
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT US</a>
+    <a href="tours.html">TOURS</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="booknow.html">BOOK NOW</a>
+  </nav>
+
+  <div class="search-container">
+    <input type="text" class="search-box" placeholder="Search..." />
+  </div>
+</header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Photo Gallery with Lightbox</title>
+ 
+</head>
+<body>
+
+<!-- Gallery Content -->
+<div class="gallery">
+  <!-- 16 sample images -->
+  <div class="gallery-item">
+    <img src="Makgadikgadi-Pans-in-Botswana.jpeg" alt="Gallery Image 1" />
+    <div class="caption">Makgadikgadi Salt Pans</div>
+  </div>
+  <div class="gallery-item">
+    <img src="Fly-in-Safari-Okavango-Delta-768x512.jpeg" alt="Gallery Image 2" />
+    <div class="caption">Okavango Delta</div>
+  </div>
+  <div class="gallery-item">
+    <img src="istockphoto-1140074197-612x612.jpeg" alt="Gallery Image 3" />
+    <div class="caption">Chobe National Park</div>
+  </div>
+  <div class="gallery-item">
+    <img src="photo-1709511070568-fa1ce887c9c5.jpeg" alt="Gallery Image 4" />
+    <div class="caption">More Scenery</div>
+  </div>
+  <div class="gallery-item">
+    <img src="zarafa-inset3.jpeg" alt="Gallery Image 5" />
+    <div class="caption">Safari Adventure</div>
+  </div>
+  <div class="gallery-item">
+    <img src="1a01ba4577d148c19a5fe15000ab50aa.jpeg" alt="Gallery Image 6" />
+    <div class="caption">Wildlife Watch</div>
+  </div>
+  <div class="gallery-item">
+    <img src="thumb_850_86_okavango-delta--5.jpeg" alt="Gallery Image 7" />
+    <div class="caption">River View</div>
+  </div>
+  <div class="gallery-item">
+    <img src="Tracking-skills-2-1000x800.jpeg" alt="Gallery Image 8" />
+    <div class="caption">Nature Walk</div>
+  </div>
+  <div class="gallery-item">
+    <img src="Pg-8-The-Lake-Ngami-fishermen-are-planning-to-submit-a-petetion-to-the-Minister-of-Tourism-Tshekedi-Khama-for-banning-exportation-of-dried-fish-Pic-www.thepressphoto-1024x600.jpg" alt="Gallery Image 9" />
+    <div class="caption">Lake View</div>
+  </div>
+  <div class="gallery-item">
+    <img src="short-guide-the-central-kalahari-botswana-safari-springbok__landing_large.jpeg" alt="Gallery Image 10" />
+    <div class="caption">Sunset Safari</div>
+  </div>
+  <div class="gallery-item">
+    <img src="Botswana_individuele_safari_op_maat_vechtende_Oryx_in_Central_Kalahari_Game_Reserve_Mambulu_Safaris_With_A_Difference.jpeg" alt="Gallery Image 11" />
+    <div class="caption">Wildlife Scene</div>
+  </div>
+  <div class="gallery-item">
+    <img src="Botswana-wildlife-conservation-1170x669.jpeg" alt="Gallery Image 12" />
+    <div class="caption">Savannah</div>
+  </div>
+  <div class="gallery-item">
+    <img src="image-scaled.jpeg" alt="Gallery Image 13" />
+    <div class="caption">Bird Watching</div>
+  </div>
+  <div class="gallery-item">
+    <img src="Campfire-1.jpeg" alt="Gallery Image 14" />
+    <div class="caption">Campfire Nights</div>
+  </div>
+  <div class="gallery-item">
+    <img src="Tips-for-Planning-an-Okavango-Delta-Safari.jpeg" alt="Gallery Image 15" />
+    <div class="caption">Nature Escape</div>
+  </div>
+  <div class="gallery-item">
+    <img src="images.jpeg" alt="Gallery Image 16" />
+    <div class="caption">African Sunset</div>
+  </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div class="lightbox" id="lightbox">
+  <span class="close" id="lightbox-close">&times;</span>
+  <img id="lightbox-img" class="lightbox-img" src="" alt="">
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+  <div class="controls">
+    <span class="prev" id="lightbox-prev">&#10094;</span>
+    <span class="next" id="lightbox-next">&#10095;</span>
+  </div>
+</div>
+
+<script>
+  const galleryItems = document.querySelectorAll('.gallery-item img');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const closeBtn = document.getElementById('lightbox-close');
+  const nextBtn = document.getElementById('lightbox-next');
+  const prevBtn = document.getElementById('lightbox-prev');
+
+  let currentIndex = 0;
+
+  const openLightbox = (index) => {
+    const img = galleryItems[index];
+    lightboxImg.src = img.src;
+    lightboxCaption.textContent = img.nextElementSibling?.textContent || '';
+    lightbox.style.display = 'flex';
+    currentIndex = index;
+  };
+
+  const closeLightbox = () => {
+    lightbox.style.display = 'none';
+  };
+
+  const showNext = () => {
+    currentIndex = (currentIndex + 1) % galleryItems.length;
+    openLightbox(currentIndex);
+  };
+
+  const showPrev = () => {
+    currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+    openLightbox(currentIndex);
+  };
+
+  galleryItems.forEach((img, index) => {
+    img.addEventListener('click', () => openLightbox(index));
+  });
+
+  closeBtn.addEventListener('click', closeLightbox);
+  nextBtn.addEventListener('click', showNext);
+  prevBtn.addEventListener('click', showPrev);
+
+  // Close on outside click
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.style.display === 'flex') {
+      if (e.key === 'ArrowRight') showNext();
+      if (e.key === 'ArrowLeft') showPrev();
+      if (e.key === 'Escape') closeLightbox();
+    }
+  });
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
